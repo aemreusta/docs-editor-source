@@ -21,15 +21,17 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check concurrent Word typing
+        run: node --test tests/input.test.cjs
       - id: date
-        run: echo "value=$(git log -1 --format=%cs -- branding Dockerfile)" >> "$GITHUB_OUTPUT"
+        run: echo "value=$(git log -1 --format=%cs -- branding editor Dockerfile)" >> "$GITHUB_OUTPUT"
       - id: image
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           platforms: linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
-          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name == 'main' && 'main' || github.ref_name }}
+          tags: ghcr.io/${{ github.repository }}:${{ github.event_name == 'pull_request' && github.sha || github.ref_name }}
           build-args: |
             SOURCE_URL=${{ github.server_url }}/${{ github.repository }}
             MODIFICATION_DATE=${{ steps.date.outputs.value }}

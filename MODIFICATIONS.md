@@ -2,6 +2,13 @@
 
 Every change to the upstream program. Newest first.
 
+## 2026-12-20, based on upstream 10.0.0 (build 169)
+
+`editor/apply.py` adds `editor/input.js` to `sdkjs/word/sdk-all-min.js` and
+regenerates its compressed copy. Wrap the outstanding paragraph lock callback
+and Word text insertion to retry rejected keyboard input following Enter.
+The original lock decision and text insertion methods still run.
+
 ## 2026-11-09, based on upstream 10.0.0 (build 169)
 
 Applied by `branding/apply.py` to the web-apps files of the upstream image.
